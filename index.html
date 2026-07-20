@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Painel de destinos de viagem para 3 casais com bebê, saindo de Belo Horizonte.">
+<title>Viagem dos 3 casais · 2027</title>
+<style>
+  :root {
+    --paper: #F1EDE2;
+    --surface: #FBF9F3;
+    --surface-2: #F5F1E7;
+    --ink: #1B2A2E;
+    --ink-soft: #55635F;
+    --ink-faint: #7E8A85;
+    --line: rgba(27, 42, 46, 0.13);
+    --line-strong: rgba(27, 42, 46, 0.22);
+    --brand: #0E5F63;
+    --brand-bright: #12776F;
+    --gold: #B98A2E;
+    --b-folga: #3F7C57;
+    --b-cabe: #B98A2E;
+    --b-limite: #BC5A34;
+    --contour: #5C6F6C;
+    --contour-op: 0.42;
+    --shadow: 0 1px 2px rgba(27,42,46,0.05), 0 8px 24px -18px rgba(27,42,46,0.4);
+    --shadow-lg: 0 12px 40px -12px rgba(27,42,46,0.45);
+    --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0F1618;
+      --surface: #172124;
+      --surface-2: #131B1E;
+      --ink: #E9E4D6;
+      --ink-soft: #A7B0AB;
+      --ink-faint: #78837E;
+      --line: rgba(233, 228, 214, 0.13);
+      --line-strong: rgba(233, 228, 214, 0.22);
+      --brand: #45AEA6;
+      --brand-bright: #5BC6B7;
+      --gold: #D6B052;
+      --b-folga: #5EA87A;
+      --b-cabe: #D6B052;
+      --b-limite: #D9744A;
+      --contour: #7C9490;
+      --contour-op: 0.30;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -20px rgba(0,0,0,0.8);
+      --shadow-lg: 0 16px 50px -12px rgba(0,0,0,0.75);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #F1EDE2; --surface: #FBF9F3; --surface-2: #F5F1E7;
+    --ink: #1B2A2E; --ink-soft: #55635F; --ink-faint: #7E8A85;
+    --line: rgba(27,42,46,0.13); --line-strong: rgba(27,42,46,0.22);
+    --brand: #0E5F63; --brand-bright: #12776F; --gold: #B98A2E;
+    --b-folga: #3F7C57; --b-cabe: #B98A2E; --b-limite: #BC5A34;
+    --contour: #5C6F6C; --contour-op: 0.42;
+    --shadow: 0 1px 2px rgba(27,42,46,0.05), 0 8px 24px -18px rgba(27,42,46,0.4);
+    --shadow-lg: 0 12px 40px -12px rgba(27,42,46,0.45);
+  }
+  :root[data-theme="dark"] {
+    --paper: #0F1618; --surface: #172124; --surface-2: #131B1E;
+    --ink: #E9E4D6; --ink-soft: #A7B0AB; --ink-faint: #78837E;
+    --line: rgba(233,228,214,0.13); --line-strong: rgba(233,228,214,0.22);
+    --brand: #45AEA6; --brand-bright: #5BC6B7; --gold: #D6B052;
+    --b-folga: #5EA87A; --b-cabe: #D6B052; --b-limite: #D9744A;
+    --contour: #7C9490; --contour-op: 0.30;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -20px rgba(0,0,0,0.8);
+    --shadow-lg: 0 16px 50px -12px rgba(0,0,0,0.75);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(1.2rem, 3vw, 2.6rem);
+    animation: rise .5s ease both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+    padding: clamp(1.4rem, 3.5vw, 2.6rem);
+    box-shadow: var(--shadow);
+  }
+  .masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%235C6F6C' stroke-width='1.1'%3E%3Cpath d='M-30,70 C60,20 190,110 330,55'/%3E%3Cpath d='M-30,120 C70,85 180,160 330,110'/%3E%3Cpath d='M-30,175 C55,145 190,215 330,165'/%3E%3Cpath d='M-30,230 C70,200 180,265 330,215'/%3E%3Cpath d='M-30,285 C60,255 190,320 330,270'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 340px;
+    opacity: var(--contour-op);
+    pointer-events: none;
+  }
+  .masthead > * { position: relative; }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--brand);
+    margin: 0 0 0.5rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    margin: 0 0 0.6rem;
+  }
+  .lede {
+    font-size: clamp(1rem, 2vw, 1.12rem);
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0 0 1.3rem;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
+  .pill {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.32rem 0.72rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .pill strong { color: var(--brand); font-weight: 700; }
+
+  .anchor {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    border-top: 1px solid var(--line);
+    padding-top: 1.2rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    max-width: 74ch;
+  }
+  .anchor .tick { flex: none; width: 26px; height: 26px; color: var(--b-limite); }
+  .anchor b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem 1.6rem;
+    margin: 1.5rem 0 0;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    font-size: 0.85rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); }
+  .legend-item b { color: var(--ink); font-weight: 600; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 14%, transparent); }
+  .dot-folga { background: var(--b-folga); color: var(--b-folga); }
+  .dot-cabe { background: var(--b-cabe); color: var(--b-cabe); }
+  .dot-limite { background: var(--b-limite); color: var(--b-limite); }
+
+  .tap-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+    color: var(--brand);
+    font-weight: 500;
+  }
+  .tap-hint svg { flex: none; }
+
+  /* ---------- Category ---------- */
+  .cat { margin-top: clamp(2.2rem, 5vw, 3.2rem); }
+  .cat-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.3rem;
+  }
+  .cat-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .cat-count {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    margin-left: auto;
+    white-space: nowrap;
+    text-align: right;
+  }
+  .cat-intro {
+    margin: -0.5rem 0 1.25rem;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    max-width: 76ch;
+  }
+  .cat-intro b { color: var(--ink); font-weight: 600; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+    gap: 1rem;
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.1rem 1.15rem 1.15rem;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .card:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+  .card-head { display: flex; flex-direction: column; gap: 0.15rem; }
+  .dest {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .region {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand);
+    font-weight: 600;
+  }
+  .pitch { font-size: 0.9rem; color: var(--ink-soft); margin: 0; flex: 1; }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 0.24rem 0.56rem;
+    border-radius: 7px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .chip .ico { flex: none; color: var(--ink-faint); }
+  .chip-baby { border-color: transparent; }
+  .lvl-top { background: color-mix(in srgb, var(--b-folga) 15%, transparent); color: var(--b-folga); }
+  .lvl-mid { background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--b-cabe); }
+  .chip-cond { background: color-mix(in srgb, var(--b-limite) 15%, transparent); color: var(--b-limite); border-color: transparent; font-weight: 600; }
+  .chip-dur { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand-bright); border-color: transparent; font-weight: 600; }
+  .chip-dur .ico { color: currentColor; }
+
+  .budget {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.75rem;
+    margin-top: 0.1rem;
+  }
+  .price {
+    font-weight: 700;
+    font-size: 0.98rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .band {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-left: auto;
+    color: var(--ink-faint);
+  }
+
+  .card-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--brand);
+  }
+  .card-cta .arr { transition: transform .15s ease; }
+  .card:hover .card-cta .arr { transform: translateX(3px); }
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(1rem, 4vw, 3rem) 1rem;
+    overflow-y: auto;
+    background: color-mix(in srgb, #0b1315 62%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .22s ease, visibility .22s ease;
+  }
+  .modal-backdrop.is-open { opacity: 1; visibility: visible; }
+  .modal {
+    width: 100%;
+    max-width: 640px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: clamp(1.4rem, 4vw, 2.2rem);
+    position: relative;
+    transform: translateY(10px) scale(0.985);
+    transition: transform .22s ease;
+  }
+  .modal-backdrop.is-open .modal { transform: none; }
+  .modal-close {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s ease, color .15s ease;
+  }
+  .modal-close:hover { background: var(--surface-2); color: var(--ink); }
+  .modal-close:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  .m-region {
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand);
+    font-weight: 600;
+    margin: 0 2.5rem 0.3rem 0;
+  }
+  .m-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 2rem 0.9rem 0;
+    text-wrap: balance;
+  }
+  #m-meta { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.1rem; }
+  #m-meta .meta { gap: 0.4rem; }
+  .m-desc { font-size: 0.98rem; color: var(--ink); margin: 0 0 1.4rem; }
+  .m-sub {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .m-sub svg { color: var(--brand); flex: none; }
+  .m-roteiro { margin: 0 0 1.4rem; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .m-roteiro li {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    padding-left: 1.15rem;
+    position: relative;
+  }
+  .m-roteiro li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+  .m-roteiro li strong { color: var(--ink); font-weight: 600; }
+  .m-dica {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    background: color-mix(in srgb, var(--gold) 12%, transparent);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 1.4rem;
+  }
+  .m-dica strong { color: var(--ink); font-weight: 700; }
+  .m-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; }
+  .card-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--brand);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+  }
+  .card-link:hover { border-bottom-color: currentColor; }
+  .card-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 3px; }
+  .card-link.alt { color: var(--ink-soft); }
+
+  /* ---------- Picks ---------- */
+  .picks {
+    margin-top: clamp(2.4rem, 5vw, 3.4rem);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+    padding: clamp(1.3rem, 3vw, 2rem);
+    box-shadow: var(--shadow);
+  }
+  .picks h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    margin: 0 0 1.1rem;
+    letter-spacing: -0.01em;
+  }
+  .picks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; }
+  .pick {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .pick .role { font-size: 0.78rem; color: var(--ink-soft); }
+  .pick .name { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: var(--brand-bright); }
+
+  /* ---------- Footnote ---------- */
+  .laterbox { margin-top: 1rem; border: 1px dashed var(--line-strong); border-radius: 12px; padding: 1.1rem 1.2rem; }
+  .laterbox h3 { margin: 0 0 0.6rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; }
+  .laterbox ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .laterbox li { font-size: 0.88rem; color: var(--ink-soft); padding-left: 1.1rem; position: relative; }
+  .laterbox li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; background: var(--b-limite); }
+  .laterbox b { color: var(--ink); font-weight: 600; }
+
+  .colophon {
+    margin-top: 1.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+    max-width: 78ch;
+  }
+  .colophon b { color: var(--ink-soft); font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Roteiro em aberto · Viagem em 2027</p>
+    <h1>Pra onde vamos, os três casais</h1>
+    <p class="lede">Uma lista de lugares legais que cabem no bolso e funcionam com um bebê de 7 meses a tiracolo. Praia com casa pra dividir, serra, termas, hotel-fazenda e um pulo internacional na milha: tem de tudo.</p>
+    <div class="pills">
+      <span class="pill">Até <strong>R$ 7 mil</strong> por casal</span>
+      <span class="pill"><strong>3</strong> casais</span>
+      <span class="pill">Bebê de <strong>7 meses</strong></span>
+      <span class="pill">Saindo de <strong>Belo Horizonte</strong></span>
+    </div>
+    <div class="anchor">
+      <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+      <div><b>Por que não um Salinas da vida?</b> A diária de casal passa de R$ 2.800, então só a hospedagem já estoura o teto em três noites. A saída são hotéis-fazenda com pensão completa e destinos com casa pra dividir: mesma pegada de tudo incluso por muito menos.</div>
+    </div>
+    <div class="legend" role="note" aria-label="Legenda de orçamento">
+      <span class="legend-item"><span class="dot dot-folga"></span><b>Sobra folga</b>&nbsp;no teto de R$ 7 mil</span>
+      <span class="legend-item"><span class="dot dot-cabe"></span><b>Cabe</b>, sem muita sobra</span>
+      <span class="legend-item"><span class="dot dot-limite"></span><b>No limite</b>, depende de época e promoção</span>
+    </div>
+    <p class="tap-hint">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V6a1.8 1.8 0 0 1 3.6 0v5"/><path d="M12.6 11V9.2a1.7 1.7 0 0 1 3.4 0V12"/><path d="M16 10.6a1.7 1.7 0 0 1 3.4 0v3.9a6 6 0 0 1-6 6h-1.3a6 6 0 0 1-4.5-2l-3-3.4a1.8 1.8 0 0 1 2.6-2.4l1.2 1.1V6"/></svg>
+      Toque em qualquer card pra abrir a descrição e um roteiro dia a dia.
+    </p>
+  </header>
+
+  <!-- PRAIAS -->
+  <section class="cat">
+    <div class="cat-head"><h2>Praia e mar calmo</h2><span class="cat-count">4 destinos</span></div>
+    <p class="cat-intro">Pra esses, o pulo do gato é o <b>Airbnb dividido entre os três casais</b>: dá pra pegar uma casa muito boa, ou até uma mansão com piscina, pagando menos que hotel. Toque no card pra ver o roteiro e os atalhos de fotos e casas.</p>
+    <div class="grid">
+
+      <article class="card" data-key="porto-galinhas" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Porto de Galinhas</h3><span class="region">Pernambuco</span></div>
+        <p class="pitch">Piscinas naturais e Muro Alto: mar raso e sem onda, o jeito mais fácil de colocar o bebê na água.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M2 13l9-2V4.5a1 1 0 0 1 2 0V11l9 2v1.6l-9-1.8V18l2.3 1.6v1.4L12 20.3 8.7 21v-1.4L11 17.8v-5.6L2 14.6z" fill="currentColor"/></svg>Avião · Recife</span>
+          <span class="chip chip-baby lvl-top">Fácil com bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-limite"></span><span class="price">R$ 6.000 a 7.000</span><span class="band">No limite</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="maragogi" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Maragogi</h3><span class="region">Alagoas</span></div>
+        <p class="pitch">Galés de água cristalina e rasa, o Caribe brasileiro. Voa pra Maceió ou Recife e encara umas 2h de estrada.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M2 13l9-2V4.5a1 1 0 0 1 2 0V11l9 2v1.6l-9-1.8V18l2.3 1.6v1.4L12 20.3 8.7 21v-1.4L11 17.8v-5.6L2 14.6z" fill="currentColor"/></svg>Avião · Maceió</span>
+          <span class="chip chip-baby lvl-top">Fácil com bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-limite"></span><span class="price">R$ 6.000 a 7.000</span><span class="band">No limite</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="arraial-ajuda" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Arraial d'Ajuda e Trancoso</h3><span class="region">Bahia</span></div>
+        <p class="pitch">Voo pra Porto Seguro e aeroporto pertinho. Casas com piscina pra dividir e praias tranquilas na maré certa.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M2 13l9-2V4.5a1 1 0 0 1 2 0V11l9 2v1.6l-9-1.8V18l2.3 1.6v1.4L12 20.3 8.7 21v-1.4L11 17.8v-5.6L2 14.6z" fill="currentColor"/></svg>Avião · Porto Seguro</span>
+          <span class="chip chip-baby lvl-mid">Ok, atenção à maré</span>
+        </div>
+        <div class="budget"><span class="dot dot-cabe"></span><span class="price">R$ 4.500 a 6.000</span><span class="band">Cabe</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="buzios" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Búzios e Região dos Lagos</h3><span class="region">Rio de Janeiro</span></div>
+        <p class="pitch">Praias calmas de dia e a Rua das Pedras à noite: a mais "cidade" das praias, com bares, restaurantes e vida noturna. De BH é um trecho longo de carro; vale comparar com voar ao Rio e alugar carro de lá.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M3 13l1.8-5A2.5 2.5 0 0 1 7.2 6.3h9.6A2.5 2.5 0 0 1 19.2 8L21 13M3 13h18M4 13v4M20 13v4M6 17h1.6M16.4 17H18M7 10h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Carro · ~7h30 de BH</span>
+          <span class="chip chip-baby lvl-top">Fácil com bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-folga"></span><span class="price">R$ 3.500 a 5.000</span><span class="band">Sobra folga</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SERRA E NATUREZA -->
+  <section class="cat">
+    <div class="cat-head"><h2>Serra, natureza e cachoeira</h2><span class="cat-count">4 destinos</span></div>
+    <div class="grid">
+
+      <article class="card" data-key="capitolio" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Capitólio e Serra da Canastra</h3><span class="region">Minas Gerais</span></div>
+        <p class="pitch">O mar de Minas a só 4h de BH: passeio de barco tranquilo pelos canyons de Furnas. Cachoeiras fáceis, as pesadas os casais revezam.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M3 13l1.8-5A2.5 2.5 0 0 1 7.2 6.3h9.6A2.5 2.5 0 0 1 19.2 8L21 13M3 13h18M4 13v4M20 13v4M6 17h1.6M16.4 17H18M7 10h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Carro · ~4h de BH</span>
+          <span class="chip chip-baby lvl-mid">Ok, revezar nas trilhas</span>
+        </div>
+        <div class="budget"><span class="dot dot-folga"></span><span class="price">R$ 3.000 a 4.500</span><span class="band">Sobra folga</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="monte-verde" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Monte Verde e Campos do Jordão</h3><span class="region">Serra da Mantiqueira</span></div>
+        <p class="pitch">Clima de montanha, lareira e comida boa a ~6h de carro. Bagagem ilimitada e zero aeroporto com o neném.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M3 13l1.8-5A2.5 2.5 0 0 1 7.2 6.3h9.6A2.5 2.5 0 0 1 19.2 8L21 13M3 13h18M4 13v4M20 13v4M6 17h1.6M16.4 17H18M7 10h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Carro · ~6h de BH</span>
+          <span class="chip chip-baby lvl-top">Fácil com bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-folga"></span><span class="price">R$ 3.500 a 5.000</span><span class="band">Sobra folga</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="foz" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Foz do Iguaçu</h3><span class="region">Paraná</span></div>
+        <p class="pitch">Cataratas, Parque das Aves e Itaipu são passarelas planas, 100% amigáveis pro carrinho. Tudo perto e voo direto de Confins.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M2 13l9-2V4.5a1 1 0 0 1 2 0V11l9 2v1.6l-9-1.8V18l2.3 1.6v1.4L12 20.3 8.7 21v-1.4L11 17.8v-5.6L2 14.6z" fill="currentColor"/></svg>Avião · direto</span>
+          <span class="chip chip-baby lvl-top">Fácil com bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-cabe"></span><span class="price">R$ 4.500 a 6.000</span><span class="band">Cabe</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="gramado" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Gramado e Canela</h3><span class="region">Rio Grande do Sul</span></div>
+        <p class="pitch">O destino mais arrumadinho do Brasil, com fraldário em todo canto. Fuja do Natal Luz (novembro e dezembro), que infla tudo.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M2 13l9-2V4.5a1 1 0 0 1 2 0V11l9 2v1.6l-9-1.8V18l2.3 1.6v1.4L12 20.3 8.7 21v-1.4L11 17.8v-5.6L2 14.6z" fill="currentColor"/></svg>Avião · Porto Alegre</span>
+          <span class="chip chip-baby lvl-top">Fácil com bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-limite"></span><span class="price">R$ 5.500 a 7.000</span><span class="band">No limite</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- AGUAS TERMAIS -->
+  <section class="cat">
+    <div class="cat-head"><h2>Águas termais</h2><span class="cat-count">2 destinos · queridinho pra bebê</span></div>
+    <div class="grid">
+
+      <article class="card" data-key="caldas-novas" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Caldas Novas</h3><span class="region">Goiás</span></div>
+        <p class="pitch">Piscinas de água quente natural o dia todo: o único lugar em que o bebê aproveita tanto quanto os adultos. Escolha apart-hotel com cozinha.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M2 13l9-2V4.5a1 1 0 0 1 2 0V11l9 2v1.6l-9-1.8V18l2.3 1.6v1.4L12 20.3 8.7 21v-1.4L11 17.8v-5.6L2 14.6z" fill="currentColor"/></svg>Avião · Goiânia</span>
+          <span class="chip chip-baby lvl-top">Feito pra bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-cabe"></span><span class="price">R$ 5.000 a 6.500</span><span class="band">Cabe</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="circuito-aguas" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Circuito das Águas</h3><span class="region">Sul de Minas</span></div>
+        <p class="pitch">São Lourenço e Caxambu: parques de águas e cidades calmas a ~5h de carro. A versão barata e pé no chão das termas.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M3 13l1.8-5A2.5 2.5 0 0 1 7.2 6.3h9.6A2.5 2.5 0 0 1 19.2 8L21 13M3 13h18M4 13v4M20 13v4M6 17h1.6M16.4 17H18M7 10h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Carro · ~5h de BH</span>
+          <span class="chip chip-baby lvl-top">Fácil com bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-folga"></span><span class="price">R$ 2.500 a 3.500</span><span class="band">Sobra folga</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- HOTEIS-FAZENDA -->
+  <section class="cat">
+    <div class="cat-head"><h2>Hotel-fazenda e resort</h2><span class="cat-count">4 opções · pensão completa</span></div>
+    <div class="grid">
+
+      <article class="card" data-key="taua-caete" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Tauá Resort Caeté</h3><span class="region">Minas Gerais</span></div>
+        <p class="pitch">Resortão completo a só 1h de BH, diária de casal com pensão a partir de R$ 1.243 e criança pequena não paga. O mais fácil de todos: sem aeroporto e quase sem estrada.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M3 13l1.8-5A2.5 2.5 0 0 1 7.2 6.3h9.6A2.5 2.5 0 0 1 19.2 8L21 13M3 13h18M4 13v4M20 13v4M6 17h1.6M16.4 17H18M7 10h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Carro · ~1h de BH</span>
+          <span class="chip chip-baby lvl-top">Fácil com bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-folga"></span><span class="price">R$ 3.500 a 4.500</span><span class="band">Sobra folga</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="vale-suico" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Vale Suíço Resort</h3><span class="region">Itapeva, Minas</span></div>
+        <p class="pitch">Pensão completa e parque aquático coberto a partir de R$ 803 o casal. Tudo incluso, zero logística com o bebê.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M3 13l1.8-5A2.5 2.5 0 0 1 7.2 6.3h9.6A2.5 2.5 0 0 1 19.2 8L21 13M3 13h18M4 13v4M20 13v4M6 17h1.6M16.4 17H18M7 10h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Carro · ~5h de BH</span>
+          <span class="chip chip-baby lvl-top">Fácil com bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-folga"></span><span class="price">R$ 4.000 a 5.500</span><span class="band">Sobra folga</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="fazenda-uniao" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Fazenda União</h3><span class="region">Rio das Flores, RJ</span></div>
+        <p class="pitch">Casarão histórico do café dos Roteiros de Charme, a ~5h de BH. Bebê de 0 a 3 anos é cortesia. Sem wi-fi no quarto e só sinal Vivo.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M3 13l1.8-5A2.5 2.5 0 0 1 7.2 6.3h9.6A2.5 2.5 0 0 1 19.2 8L21 13M3 13h18M4 13v4M20 13v4M6 17h1.6M16.4 17H18M7 10h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Carro · ~5h de BH</span>
+          <span class="chip chip-baby lvl-top">Fácil com bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-cabe"></span><span class="price">R$ 3.400 a 5.800</span><span class="band">Cabe</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="china-park" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">China Park Eco Resort</h3><span class="region">Domingos Martins, ES</span></div>
+        <p class="pitch">Maior complexo de lazer do ES, na serra de Pedra Azul, com parque aquático. Vale cotar direto, que o preço costuma surpreender.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M3 13l1.8-5A2.5 2.5 0 0 1 7.2 6.3h9.6A2.5 2.5 0 0 1 19.2 8L21 13M3 13h18M4 13v4M20 13v4M6 17h1.6M16.4 17H18M7 10h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Carro · ~5h30 de BH</span>
+          <span class="chip chip-baby lvl-mid">Bom, a cotar</span>
+        </div>
+        <div class="budget"><span class="dot dot-folga"></span><span class="price">R$ 3.000 a 4.500</span><span class="band">Sobra folga</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- VINHO, CIDADE E CULTURA -->
+  <section class="cat">
+    <div class="cat-head"><h2>Vinho, cidade e cultura</h2><span class="cat-count">2 destinos</span></div>
+    <div class="grid">
+
+      <article class="card" data-key="vale-vinhedos" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Vale dos Vinhedos</h3><span class="region">Bento Gonçalves, RS</span></div>
+        <p class="pitch">A parte adulta da serra gaúcha sem o preço de Gramado: vinícolas com tour e almoço harmonizado, o bebê acompanha numa boa.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M2 13l9-2V4.5a1 1 0 0 1 2 0V11l9 2v1.6l-9-1.8V18l2.3 1.6v1.4L12 20.3 8.7 21v-1.4L11 17.8v-5.6L2 14.6z" fill="currentColor"/></svg>Avião · Porto Alegre</span>
+          <span class="chip chip-baby lvl-mid">Ok, com ressalva</span>
+        </div>
+        <div class="budget"><span class="dot dot-cabe"></span><span class="price">R$ 5.000 a 6.500</span><span class="band">Cabe</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="curitiba-morretes" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Curitiba e Morretes</h3><span class="region">Paraná</span></div>
+        <p class="pitch">Cidade organizada, parques ótimos pro carrinho e o trem cênico pela Serra do Mar com barreado no fim. Trem é o passeio perfeito pra bebê.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M2 13l9-2V4.5a1 1 0 0 1 2 0V11l9 2v1.6l-9-1.8V18l2.3 1.6v1.4L12 20.3 8.7 21v-1.4L11 17.8v-5.6L2 14.6z" fill="currentColor"/></svg>Avião · direto</span>
+          <span class="chip chip-baby lvl-top">Fácil com bebê</span>
+        </div>
+        <div class="budget"><span class="dot dot-cabe"></span><span class="price">R$ 4.500 a 5.500</span><span class="band">Cabe</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- INTERNACIONAL -->
+  <section class="cat">
+    <div class="cat-head"><h2>Um pulo internacional</h2><span class="cat-count">2 destinos · só valem na milha</span></div>
+    <p class="cat-intro">Esses só fecham se a <b>passagem sair na milha</b>. No dinheiro, o voo sozinho passa de R$ 2 mil por pessoa, ou seja, R$ 4 mil por casal, e sobram só R$ 3 mil pro destino, pouco demais pra semana toda.</p>
+    <div class="grid">
+
+      <article class="card" data-key="buenos-aires" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Buenos Aires</h3><span class="region">Argentina</span></div>
+        <p class="pitch">Voo direto de 3h de Confins, cidade plana e gastronomia ótima. Bebê precisa de passaporte. Com a passagem na milha, o dinheiro rende bem lá dentro.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M2 13l9-2V4.5a1 1 0 0 1 2 0V11l9 2v1.6l-9-1.8V18l2.3 1.6v1.4L12 20.3 8.7 21v-1.4L11 17.8v-5.6L2 14.6z" fill="currentColor"/></svg>Avião · ~3h</span>
+          <span class="chip chip-cond">Só na milha</span>
+        </div>
+        <div class="budget"><span class="dot dot-limite"></span><span class="price">R$ 7.000+</span><span class="band">Estoura sem milha</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+      <article class="card" data-key="santiago" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="card-head"><h3 class="dest">Santiago do Chile</h3><span class="region">Chile</span></div>
+        <p class="pitch">Andes, vinícolas e Valparaíso a 1h30. Mesma conta: sem milha o voo já leva metade do orçamento. Deixe os passeios de altitude pra outra viagem.</p>
+        <div class="meta">
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M2 13l9-2V4.5a1 1 0 0 1 2 0V11l9 2v1.6l-9-1.8V18l2.3 1.6v1.4L12 20.3 8.7 21v-1.4L11 17.8v-5.6L2 14.6z" fill="currentColor"/></svg>Avião · ~4h30</span>
+          <span class="chip chip-cond">Só na milha</span>
+        </div>
+        <div class="budget"><span class="dot dot-limite"></span><span class="price">R$ 7.000+</span><span class="band">Estoura sem milha</span></div>
+        <div class="card-cta">Ver roteiro e dicas <span class="arr" aria-hidden="true">&rarr;</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PICKS -->
+  <section class="picks">
+    <h2>Se fosse eu escolhendo</h2>
+    <div class="picks-grid">
+      <div class="pick"><span class="role">Pro bebê curtir igual aos adultos</span><span class="name">Caldas Novas</span></div>
+      <div class="pick"><span class="role">Perto de BH e sem aeroporto</span><span class="name">Tauá Caeté ou Capitólio</span></div>
+      <div class="pick"><span class="role">Sensação de resort dentro do teto</span><span class="name">Vale Suíço Resort</span></div>
+      <div class="pick"><span class="role">Praia com vida noturna de verdade</span><span class="name">Búzios</span></div>
+    </div>
+
+    <div class="laterbox">
+      <h3>Fica pra outra viagem</h3>
+      <ul>
+        <li><b>Salinas Maragogi e Rio Quente Resorts:</b> diária de casal na casa dos R$ 2.800, fora do teto de vocês.</li>
+        <li><b>Bonito (MS):</b> lindo, mas flutuação e grutas não aceitam bebê. Os casais viveriam se revezando, melhor com a criança maior.</li>
+        <li><b>Altitude, tipo Cusco ou La Paz:</b> bebê e 3.500 m de altura não combinam. Fica pra quando crescer.</li>
+      </ul>
+    </div>
+
+    <p class="colophon">Valores estimados <b>por casal</b>, já com voo ou combustível, hospedagem dividida entre os três casais e alimentação, para a <b>duração sugerida de cada card</b>. A duração acompanha a distância: fim de semana pros destinos coladinhos em BH (Tauá, Capitólio) e uma semana cheia pro Nordeste, pra a passagem de avião valer a pena. Base de preços de 2026 para viajar em 2027, saindo de Belo Horizonte (voos por Confins). Dois truques que seguram o orçamento: comprar o voo com 4 a 6 meses de antecedência e dividir uma casa boa por três, que sai mais barato que hotel mediano e é muito melhor com bebê.</p>
+  </section>
+
+</div>
+
+<div class="modal-backdrop" id="backdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="modal-close" id="closeBtn" aria-label="Fechar">&times;</button>
+    <p class="m-region" id="m-region"></p>
+    <h2 class="m-title" id="m-title"></h2>
+    <div id="m-meta"></div>
+    <p class="m-desc" id="m-desc"></p>
+    <p class="m-sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l11 0M9 12l11 0M9 18l11 0"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span id="m-sub-text">Roteiro sugerido</span></p>
+    <ul class="m-roteiro" id="m-roteiro"></ul>
+    <div class="m-dica" id="m-dica"></div>
+    <div class="m-links" id="m-links"></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var G = "https://www.google.com/search?q=";
+    var AB = "https://www.airbnb.com.br/s/";
+    var DEST = {
+      "porto-galinhas": {
+        dur: "7 dias",
+        desc: "Vila de pescadores que virou um dos points mais queridos do litoral nordestino. A estrela são as piscinas naturais que se formam na maré baixa, a poucos metros da areia, alcançadas de jangada. Muro Alto, ali do lado, é uma piscina natural gigante e sem ondas, ideal pra molhar o bebê com segurança. A passagem de Confins tem saído a partir de R$ 1.700 por pessoa (R$ 3.400 o casal), o que joga o total pro limite do teto: se for, fiquem a semana toda pra a viagem valer a pena.",
+        roteiro: [
+          "Dia 1: chegada por Recife (~1h de carro) e fim de tarde tranquilo em Muro Alto (mar parado).",
+          "Dia 2: jangada até as piscinas naturais no horário da maré baixa (confira a tábua de marés).",
+          "Dia 3: dia de barraca e sombra em Muro Alto, no ritmo do bebê.",
+          "Dia 4: bate-volta à Praia dos Carneiros, a igrejinha na areia.",
+          "Dia 5: Maracaípe e Pontal, mais rústicas, e artesanato na vila.",
+          "Dia 6: dia livre de piscina na casa ou passeio de buggy pelo litoral sul.",
+          "Dia 7: manhã de praia e volta."
+        ],
+        dica: "Aluguem uma casa em condomínio em Muro Alto: mar calmo na porta e pouco deslocamento com o bebê.",
+        links: [ {l:"Fotos e mapa", h:G+"Porto+de+Galinhas+Muro+Alto+Pernambuco"}, {l:"Casas no Airbnb", h:AB+"Porto-de-Galinhas--Ipojuca/homes", alt:true} ]
+      },
+      "maragogi": {
+        dur: "7 dias",
+        desc: "A Costa dos Corais, com aquele mar verde e transparente de cartão-postal. O passeio símbolo é o das galés: piscinas naturais a uns 6 km da praia, alcançadas de catamarã. Cidade pequena e calma, boa pra desacelerar. A passagem tem saído a partir de R$ 1.700 por pessoa (R$ 3.400 o casal), o que deixa o total no limite do teto: só compensa ficando a semana cheia.",
+        roteiro: [
+          "Dia 1: chegada por Maceió (~2h de estrada) e descanso na orla.",
+          "Dia 2: Galés de Maragogi na maré baixa (manhã inteira de catamarã).",
+          "Dia 3: praia da própria Maragogi, mar raso e barraca, com o bebê.",
+          "Dia 4: São Miguel dos Milagres e praia do Patacho, quase desertas.",
+          "Dia 5: bate-volta a Japaratinga ou às piscinas de Barra Grande.",
+          "Dia 6: dia livre na piscina da casa ou stand-up e caiaque no rio.",
+          "Dia 7: manhã tranquila e volta."
+        ],
+        dica: "As galés exigem barco e sol forte; com bebê, priorizem a manhã e revezem. O forte de Maragogi é o mar raso na própria praia.",
+        links: [ {l:"Fotos e mapa", h:G+"Maragogi+Alagoas+gales"}, {l:"Casas no Airbnb", h:AB+"Maragogi--AL/homes", alt:true} ]
+      },
+      "arraial-ajuda": {
+        dur: "7 dias",
+        desc: "A dupla mais charmosa do sul da Bahia. Arraial d'Ajuda tem estrutura, praias com barracas boas e a rua do Mucugê; Trancoso tem o Quadrado, cenário lindo ao entardecer e gastronomia badalada. Voo curto pra Porto Seguro e travessia de balsa. Com o voo pesando, fiquem a semana.",
+        roteiro: [
+          "Dia 1: chegada em Porto Seguro, balsa e check-in em Arraial d'Ajuda.",
+          "Dia 2: praia de Pitinga ou Mucugê, com barracas de estrutura.",
+          "Dia 3: dia em Trancoso, tarde no Quadrado e pôr do sol.",
+          "Dia 4: praia do Espelho na maré baixa, uma das mais bonitas do Brasil.",
+          "Dia 5: centro histórico de Porto Seguro e Passarela do Descobrimento.",
+          "Dia 6: dia livre de piscina na casa ou Praia de Taípe (falésias).",
+          "Dia 7: manhã e volta."
+        ],
+        dica: "Praia do Espelho e piscinas naturais dependem da maré; confiram a tábua. Casa com piscina resolve os horários de sol forte do bebê.",
+        links: [ {l:"Fotos e mapa", h:G+"Arraial+Ajuda+Trancoso+Bahia+praias"}, {l:"Casas no Airbnb", h:AB+"Trancoso--BA/homes", alt:true} ]
+      },
+      "buzios": {
+        dur: "6 dias",
+        desc: "A mais cosmopolita das praias da lista: de dia são mais de vinte praias (as da baía, como Ferradura e João Fernandes, têm mar calmo, ótimas com bebê) e de noite a Rua das Pedras ferve, com restaurantes, bares de música ao vivo e lojinhas abertas até tarde. Junta praia tranquila de dia e vida de cidade à noite, o que Arraial do Cabo não tem; indo pra Búzios, não precisa da outra. Como é longe de carro de BH, fiquem uns 5 a 6 dias.",
+        roteiro: [
+          "Dia 1: chegada e check-in; fim de tarde na Orla Bardot (a estátua da Brigitte Bardot) e primeira noite na Rua das Pedras, com jantar e drinks.",
+          "Dia 2: praia da Ferradura de dia (enseada calma, quase uma piscina); à noite, jantar num restaurante badalado e um bar de música ao vivo, tipo o Pátio Havana.",
+          "Dia 3: passeio de escuna pelas praias e ilhas (Tartaruga, João Fernandes, Azeda), com parada pra mergulho; pôr do sol com drink em Geribá.",
+          "Dia 4: manhã tranquila em João Fernandes ou Azedinha; tarde de compras na Rua das Pedras e uma noite mais especial (revezem com o bebê pra cada casal curtir a night).",
+          "Dia 5: bate-volta opcional a Arraial do Cabo (Prainha, água transparente) ou dia livre de praia e piscina na casa; última noite na cidade.",
+          "Dia 6: manhã tranquila e volta."
+        ],
+        dica: "Pra curtir a noite com bebê, a jogada é revezar entre os casais ou contratar uma babá local (comum em Búzios), assim ninguém perde a Rua das Pedras. Fiquem num aluguel a pé do centro ou de Geribá.",
+        links: [ {l:"Fotos e mapa", h:G+"Buzios+RJ+praias"}, {l:"Casas no Airbnb", h:AB+"Armacao-dos-Buzios--RJ/homes", alt:true} ]
+      },
+      "capitolio": {
+        dur: "4 dias",
+        desc: "O Mar de Minas: o Lago de Furnas formou canyons de paredões verdes que se percorrem de lancha ou escuna, com cachoeiras caindo direto na água. Base tranquila, boa gastronomia pé na estrada e pertinho de BH. Um feriado prolongado de 3 a 4 dias já dá conta.",
+        roteiro: [
+          "Dia 1: chegada (~4h de BH) e pôr do sol num mirante dos canyons.",
+          "Dia 2: passeio de lancha ou escuna pelos canyons de Furnas e cachoeiras (leve, todos vão).",
+          "Dia 3: cachoeiras de acesso fácil (Lago Azul, Cânion Vale Bravo); revezar nas mais pesadas.",
+          "Dia 4: manhã na Serra da Canastra ou volta com parada em São João Batista do Glória."
+        ],
+        dica: "O passeio de barco é o forte e funciona bem com bebê (colete infantil e sombra). Fim de semana e feriado lotam; vão em dia útil se puderem.",
+        links: [ {l:"Fotos e mapa", h:G+"Capitolio+MG+canyons+Furnas"} ]
+      },
+      "monte-verde": {
+        dur: "4 dias",
+        desc: "Clima de montanha europeia dentro do Brasil: friozinho, fondue, chocolate quente, cervejarias e trilhas leves entre araucárias. Monte Verde (MG) é mais aconchegante e pé no chão; Campos do Jordão (SP) é maior e mais movimentada. Um feriado de 3 a 4 dias é o ideal.",
+        roteiro: [
+          "Dia 1: chegada e jantar de fondue com lareira.",
+          "Dia 2: centrinho, cafés e mirante da Pedra Redonda (trilha leve).",
+          "Dia 3: cervejaria ou vinícola local e tarde de descanso na cabana.",
+          "Dia 4: bate-volta a Gonçalves ou volta com parada em Campos do Jordão."
+        ],
+        dica: "Levem roupa de frio boa pro bebê e aluguem uma cabana com lareira e cozinha: metade da graça é ficar no chalé.",
+        links: [ {l:"Fotos e mapa", h:G+"Monte+Verde+MG+e+Campos+do+Jordao"} ]
+      },
+      "foz": {
+        dur: "4 dias",
+        desc: "Uma das sete maravilhas naturais do mundo, e surpreendentemente fácil com bebê: as Cataratas são vistas por passarelas planas e acessíveis pra carrinho. Além delas, o Parque das Aves e a Itaipu. Em 3 a 4 dias dá pra ver tudo com calma.",
+        roteiro: [
+          "Dia 1: chegada (voo direto de Confins) e descanso.",
+          "Dia 2: Cataratas do lado brasileiro (passarela) pela manhã e Parque das Aves à tarde.",
+          "Dia 3: lado argentino das Cataratas (Garganta do Diabo) ou Itaipu iluminada.",
+          "Dia 4: Marco das Três Fronteiras, compras e volta."
+        ],
+        dica: "Leve capa de chuva pro carrinho: nas passarelas molha. O lado brasileiro é o mais tranquilo com bebê; o argentino tem mais caminhada.",
+        links: [ {l:"Fotos e mapa", h:G+"Foz+do+Iguacu+Cataratas"} ]
+      },
+      "gramado": {
+        dur: "5 dias",
+        desc: "O destino mais estruturado e arrumadinho do país: ruas limpas, jardins, chocolate artesanal, fondue e atrações pensadas pra família. Canela, do lado, tem a Catedral de Pedra e o Parque do Caracol. Uns 4 a 5 dias cobrem Gramado, Canela e um pulo às vinícolas.",
+        roteiro: [
+          "Dia 1: chegada (voo a Porto Alegre + ~2h de carro) e centro de Gramado à noite.",
+          "Dia 2: Mini Mundo e Lago Negro, tranquilos com carrinho.",
+          "Dia 3: Canela, Catedral de Pedra e Parque do Caracol (mirante da cachoeira).",
+          "Dia 4: Nova Petrópolis ou vinícolas da Serra Gaúcha.",
+          "Dia 5: compras de chocolate e malha e volta."
+        ],
+        dica: "Evitem novembro e dezembro (Natal Luz), que lota e encarece tudo. No frio, é o destino mais confortável da lista com bebê.",
+        links: [ {l:"Fotos e mapa", h:G+"Gramado+e+Canela+RS"} ]
+      },
+      "caldas-novas": {
+        dur: "5 dias",
+        desc: "A maior estância hidrotermal do mundo: piscinas de água naturalmente quente o dia inteiro, perfeitas pra o bebê entrar sem susto de temperatura. A cidade é cheia de apart-hotéis com cozinha e parque aquático próprio. Uns 4 a 5 dias de piscina no ritmo do bebê caem bem.",
+        roteiro: [
+          "Dia 1: chegada (voo a Goiânia + ~2h, ou direto sazonal) e piscina quente no fim de tarde.",
+          "Dia 2: dia no parque aquático do hotel (piscinas mornas, sombra, no ritmo do bebê).",
+          "Dia 3: day use em outro complexo ou passeio ao Lago Corumbá.",
+          "Dia 4: manhã de piscina e tarde livre.",
+          "Dia 5: banho quente de despedida e volta."
+        ],
+        dica: "Escolham apart-hotel com cozinha e piscina aquecida no próprio prédio: menos deslocamento e comida do bebê resolvida. É o destino em que ele curte tanto quanto vocês.",
+        links: [ {l:"Fotos e mapa", h:G+"Caldas+Novas+Goias+aguas+termais"} ]
+      },
+      "circuito-aguas": {
+        dur: "3 dias · fim de semana",
+        desc: "Cidades históricas de águas minerais (São Lourenço, Caxambu, Cambuquira) com parques arborizados, fontes, pedalinho e um ritmo bem calmo. É a versão barata, de carro e pé no chão das termas. Um fim de semana longo de 2 a 3 noites já basta.",
+        roteiro: [
+          "Dia 1: chegada em São Lourenço (~5h de BH) e volta no Parque das Águas.",
+          "Dia 2: pedalinho no lago, balneário e bate-volta a Caxambu.",
+          "Dia 3: manhã tranquila no centrinho e volta."
+        ],
+        dica: "Público mais tranquilo e maduro; não espere agito. Perfeito pra um fim de semana longo de descanso com o bebê.",
+        links: [ {l:"Fotos e mapa", h:G+"Sao+Lourenco+Caxambu+circuito+das+aguas"} ]
+      },
+      "taua-caete": {
+        dur: "3 dias · fim de semana",
+        desc: "Resort completo de pensão completa a só uma hora de BH, na Serra da Piedade. Tudo incluso (café, almoço e jantar), parque aquático, recreação e monitores, com criança pequena sem custo. Por ser coladinho e tudo incluso, um fim de semana de 2 a 3 noites já entrega a experiência.",
+        roteiro: [
+          "Dia 1: chegada (~1h de BH), almoço no resort e tarde de piscina.",
+          "Dia 2: dia cheio de parque aquático, recreação e spa (revezar quando quiserem folga).",
+          "Dia 3: manhã tranquila e volta pra casa em uma hora."
+        ],
+        dica: "Por ser tudo incluso e coladinho em BH, é a viagem de menor esforço com bebê. Confirmem a diária com pensão completa e a cortesia da criança na reserva.",
+        links: [ {l:"Site oficial", h:"https://tauaresorts.com.br/caete"} ]
+      },
+      "vale-suico": {
+        dur: "4 dias",
+        desc: "Resort de pensão completa no Sul de Minas com parque aquático coberto e aquecido, Mundo Kids e recreação o dia todo. Tudo incluso e com diária de casal que começa baixa. Uns 3 a 4 dias aproveitam bem toda a estrutura.",
+        roteiro: [
+          "Dia 1: chegada (~5h de BH), almoço incluso e parque aquático coberto.",
+          "Dia 2: recreação e piscinas aquecidas (o aquecido é ótimo pro bebê).",
+          "Dia 3: descanso, spa e áreas de lazer do resort.",
+          "Dia 4: manhã de piscina e volta."
+        ],
+        dica: "O parque aquático coberto e aquecido é o diferencial com bebê: água morna independente do clima. Ótimo custo-benefício de tudo incluso.",
+        links: [ {l:"Site oficial", h:"https://valesuico.com.br/"} ]
+      },
+      "fazenda-uniao": {
+        dur: "4 dias · quinta a domingo",
+        desc: "Casarão histórico do ciclo do café (integrante dos Roteiros de Charme) com pensão completa, num vale tranquilo do sul fluminense. Clima romântico e pé na história: visita guiada, piscinas, saunas e boa gastronomia. Bebê de 0 a 3 anos é cortesia. Funciona de quinta a segunda, ideal de quinta a domingo.",
+        roteiro: [
+          "Dia 1 (quinta): check-in, jantar incluso e noite tranquila no casarão.",
+          "Dia 2: visita guiada à fazenda histórica, piscinas e passeio a cavalo (à parte).",
+          "Dia 3: dia de sossego, sauna e trilhas leves; jantar romântico opcional.",
+          "Dia 4 (domingo): café da manhã e volta (a diária de domingo fecha no café)."
+        ],
+        dica: "Funciona de quinta a segunda, mínimo 2 diárias, e a sexta/sábado é bem mais cara que quinta e domingo. Sem wi-fi no quarto e só sinal Vivo: é feito pra desconectar.",
+        links: [ {l:"Site oficial", h:"https://www.fazendauniao.com.br/"} ]
+      },
+      "china-park": {
+        dur: "4 dias",
+        desc: "O maior complexo de lazer do Espírito Santo, na serra de Pedra Azul, com parque aquático, chalés e várias atividades (pesca, tirolesa, ecotour). Clima de montanha capixaba e estrutura pra família. Uns 3 a 4 dias, com um pulo à Pedra Azul, ficam ótimos.",
+        roteiro: [
+          "Dia 1: chegada (~5h30 de BH) e reconhecimento do complexo.",
+          "Dia 2: dia de parque aquático e atividades de lazer.",
+          "Dia 3: passeio à Pedra Azul (mirante e cachoeira) e rota do vinho e queijo da região.",
+          "Dia 4: manhã no resort e volta."
+        ],
+        dica: "Cotar direto no site costuma valer a pena. Combina bem com um dia extra em Pedra Azul, que é lindíssima.",
+        links: [ {l:"Site oficial", h:"https://hotelfazendachinapark.com.br/"} ]
+      },
+      "vale-vinhedos": {
+        dur: "5 dias",
+        desc: "O coração do enoturismo brasileiro: vinícolas de todos os tamanhos com tour, degustação e almoços harmonizados, em meio a parreirais lindos. Vibe mais adulta e gastronômica, sem o preço de Gramado. Uns 4 a 5 dias dão ritmo pra provar sem correr.",
+        roteiro: [
+          "Dia 1: chegada (voo a Porto Alegre + ~2h) e jantar em Bento Gonçalves.",
+          "Dia 2: duas vinícolas com tour e almoço harmonizado.",
+          "Dia 3: Maria Fumaça ou Caminhos de Pedra (casas de imigrantes e comida colonial).",
+          "Dia 4: vinícola boutique e Garibaldi (espumantes).",
+          "Dia 5: compras e volta."
+        ],
+        dica: "Duas vinícolas por dia já é bastante com bebê. Aluguem carro e revezem quem dirige pra todos degustarem.",
+        links: [ {l:"Fotos e mapa", h:G+"Vale+dos+Vinhedos+Bento+Goncalves"} ]
+      },
+      "curitiba-morretes": {
+        dur: "4 dias",
+        desc: "Cidade planejada, verde e organizada, com parques ótimos pra carrinho (Jardim Botânico, Parque Tanguá, Ópera de Arame). O ponto alto é o passeio de trem pela Serra do Mar até Morretes, com barreado no almoço. Uns 3 a 4 dias cobrem a cidade e o trem com folga.",
+        roteiro: [
+          "Dia 1: chegada (voo direto de Confins) e Jardim Botânico.",
+          "Dia 2: trem Curitiba a Morretes pela Serra do Mar, almoço de barreado e volta de van.",
+          "Dia 3: parques (Tanguá, Tingui), Ópera de Arame e Mercado Municipal.",
+          "Dia 4: Museu Oscar Niemeyer e volta."
+        ],
+        dica: "Compre o trem com antecedência e escolha o lado esquerdo na ida (melhor vista). Curitiba é friorenta: leve casaco pro neném.",
+        links: [ {l:"Fotos e mapa", h:G+"trem+Curitiba+a+Morretes+Serra+do+Mar"} ]
+      },
+      "buenos-aires": {
+        dur: "6 dias",
+        desc: "Capital cosmopolita e plana, com cafés históricos, parques, feiras e uma das melhores gastronomias da América do Sul. Voo direto e curto de Confins. Fácil de andar com carrinho por Palermo e Recoleta. Como é internacional, uns 5 a 6 dias valem a passagem. Só fecha no orçamento com milhas.",
+        roteiro: [
+          "Dia 1: chegada e Palermo (parques e cafés).",
+          "Dia 2: Recoleta, Floralis Genérica e centro histórico.",
+          "Dia 3: San Telmo (feira aos domingos) e Puerto Madero.",
+          "Dia 4: La Boca e Caminito; jantar de parrilla.",
+          "Dia 5: Tigre e o delta, de trem, ou dia de compras na Av. Santa Fé.",
+          "Dia 6: manhã livre e volta."
+        ],
+        dica: "O bebê precisa de passaporte (providenciar com meses de antecedência). Palermo é o melhor bairro pra ficar com criança: plano, arborizado e com bons apartamentos.",
+        links: [ {l:"Fotos e mapa", h:G+"Buenos+Aires+Argentina+turismo"} ]
+      },
+      "santiago": {
+        dur: "6 dias",
+        desc: "Capital moderna aos pés dos Andes, com bairros charmosos (Lastarria, Bellavista), boa comida e vinícolas no entorno. Base plana e tranquila, em torno de 500 m de altitude. Valparaíso e Viña del Mar ficam a 1h30. Uns 5 a 6 dias aproveitam a cidade e os bate-voltas. Só fecha com milhas.",
+        roteiro: [
+          "Dia 1: chegada e bairro Lastarria e Cerro Santa Lucía.",
+          "Dia 2: Cerro San Cristóbal (funicular) e mercado; tarde de vinícola no entorno.",
+          "Dia 3: bate-volta a Valparaíso e Viña del Mar (litoral).",
+          "Dia 4: Barrio Italia, museus e gastronomia.",
+          "Dia 5: Cajón del Maipo (natureza em baixa altitude) ou compras.",
+          "Dia 6: manhã livre e volta."
+        ],
+        dica: "A cidade é de baixa altitude e tranquila com bebê; evitem só os passeios de montanha alta (Valle Nevado, El Yeso). Passaporte do bebê é obrigatório.",
+        links: [ {l:"Fotos e mapa", h:G+"Santiago+do+Chile+turismo"} ]
+      }
+    };
+
+    var backdrop = document.getElementById("backdrop");
+    var modal = backdrop.querySelector(".modal");
+    var closeBtn = document.getElementById("closeBtn");
+    var lastFocused = null;
+
+    function boldDay(s) { return s.replace(/^([^:]+:)/, "<strong>$1</strong>"); }
+
+    function openCard(card) {
+      var key = card.getAttribute("data-key");
+      var d = DEST[key];
+      if (!d) return;
+      lastFocused = card;
+      document.getElementById("m-region").textContent = card.querySelector(".region").textContent;
+      document.getElementById("m-title").textContent = card.querySelector(".dest").textContent;
+      document.getElementById("m-meta").innerHTML = card.querySelector(".meta").outerHTML + card.querySelector(".budget").outerHTML;
+      document.getElementById("m-desc").textContent = d.desc;
+      document.getElementById("m-sub-text").textContent = "Roteiro sugerido · " + (d.dur || "");
+      document.getElementById("m-roteiro").innerHTML = d.roteiro.map(function (r) { return "<li>" + boldDay(r) + "</li>"; }).join("");
+      document.getElementById("m-dica").innerHTML = "<strong>Dica:</strong> " + d.dica;
+      document.getElementById("m-links").innerHTML = d.links.map(function (x) {
+        return '<a class="card-link ' + (x.alt ? "alt" : "") + '" href="' + x.h + '" target="_blank" rel="noopener">' + x.l + ' <span class="arr" aria-hidden="true">&rarr;</span></a>';
+      }).join("");
+      backdrop.classList.add("is-open");
+      backdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      modal.scrollTop = 0;
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("is-open");
+      backdrop.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastFocused) lastFocused.focus();
+    }
+
+    var CLOCK = '<svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var cards = document.querySelectorAll(".card[data-key]");
+    for (var i = 0; i < cards.length; i++) {
+      (function (card) {
+        var d = DEST[card.getAttribute("data-key")];
+        if (d && d.dur) {
+          var meta = card.querySelector(".meta");
+          if (meta) {
+            var durChip = document.createElement("span");
+            durChip.className = "chip chip-dur";
+            durChip.innerHTML = CLOCK + d.dur.split(" · ")[0];
+            meta.appendChild(durChip);
+          }
+        }
+        card.addEventListener("click", function () { openCard(card); });
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+            e.preventDefault();
+            openCard(card);
+          }
+        });
+      })(cards[i]);
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) closeModal(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && backdrop.classList.contains("is-open")) closeModal();
+    });
+
+    // Simple focus trap inside the modal
+    backdrop.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || !backdrop.classList.contains("is-open")) return;
+      var focusables = modal.querySelectorAll('button, a[href]');
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  })();
+</script>
+</body>
+</html>
